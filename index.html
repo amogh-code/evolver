@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Evolver: breeds designs until one works</title>
+<meta name="description" content="Evolver breeds designs until one works. Turn the crank and watch a machine learn to walk. One script file you can plug into your own site.">
+<meta property="og:title" content="Evolver"><meta property="og:description" content="Turn the crank. Every turn breeds new legs and keeps the best."><meta property="og:image" content="https://amogh-code.github.io/evolver/start/hero.jpg">
+<meta name="theme-color" content="#1B3B8B">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="home.css">
+<script>if(location.search||location.hash.length>1&&/^#(walk|slide|planks|patterns)/.test(location.hash))location.replace('play.html'+location.search+location.hash)</script>
+</head>
+<body>
+<header class="hero plate">
+  <div class="top"><a class="home" href="./">Evolver</a><nav aria-label="Pages"><a class="tag" href="play.html">Playground</a><a class="tag" href="test.html">Test it</a><a class="tag" href="use.html">Plug it in</a></nav></div>
+  <canvas id="stage" tabindex="0" role="slider" aria-label="The crank. Right arrow turns it." aria-valuemin="0" aria-valuenow="0" aria-valuetext="Not turned yet" data-busy></canvas>
+  <div class="lead">
+    <h1 class="kit" data-kit="gold tin gold">Turn the crank.</h1>
+    <p class="line" id="line">Each turn breeds new legs and keeps the best, until it walks without spilling the tea.</p>
+    <div class="go"><a class="btn big" id="start" href="play.html" data-touch>Start</a><button class="btn tin" id="auto" data-touch>Turn it for me</button></div>
+  </div>
+  <dl class="meter" aria-live="off"><div><dt>The ride</dt><dd id="shake">…</dd></div><div><dt>Legs tried</dt><dd id="tried">0</dd></div></dl>
+</header>
+
+<main class="sheet">
+<section class="wrap what">
+  <div>
+    <h2>Can luck build a machine?</h2>
+    <p class="big">Yes, if you keep the best and try again. Evolver makes a litter of random designs, scores them, breeds the good ones, and repeats.</p>
+  </div>
+  <div class="guess" id="guess">
+    <p class="q">With whole-hole strips, there are <b>307,863,255,777,280</b> possible legs. How many did this run try before one carried the tea?</p>
+    <div class="picks"><button class="btn tin" data-g="0">2,041</button><button class="btn tin" data-g="1">20 million</button><button class="btn tin" data-g="2">Half of them</button></div>
+    <p class="a" id="answer" hidden></p>
+    <svg class="scale" viewBox="0 0 600 60" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<section class="take plate"><div class="wrap">
+  <h2>You don’t have to know how to build it. You only have to know a good one when you see it.</h2>
+  <p>That’s our take. Say what may change and what “good” means, and the breeding does the rest.</p>
+</div></section>
+
+<section class="wrap steps">
+  <h2>What you do</h2>
+  <ol>
+    <li><picture><source media="(max-width:760px)" srcset="start/1-p.webp"><img src="start/1.webp" width="1040" height="780" alt="The walking machine on its shelf with its strips in gold, tin and red" loading="lazy"></picture><h3>Breed a walker</h3><p>Then get its parts list and build it.</p></li>
+    <li><picture><source media="(max-width:760px)" srcset="start/2-p.webp"><img src="start/2.webp" width="1040" height="780" alt="Two bent slides with a ball on each" loading="lazy"></picture><h3>Beat it at a slide</h3><p>Bend yours, then race.</p></li>
+    <li><picture><source media="(max-width:760px)" srcset="start/3-p.webp"><img src="start/3.webp" width="1040" height="780" alt="Six patterns drawn by gears, two of them picked" loading="lazy"></picture><h3>Breed by eye</h3><p>Pick the ones you like. No score needed.</p></li>
+  </ol>
+</section>
+
+<section class="wrap know">
+  <h2>Good to know</h2>
+  <div class="facts">
+    <p><b>Real.</b> The leg is Theo Jansen’s, from the wind-powered beasts he walks on Dutch beaches. He bred its lengths on a computer too, in 1991.</p>
+    <p><b>Picked.</b> The crank above replays one quick run. About one run in three gets this smooth. <a href="test.html">See the others</a>.</p>
+    <p><b>Not proof.</b> It finds good designs. It can’t promise the best one, and it will use any loophole you leave.</p>
+  </div>
+  <p class="again"><a class="btn big" href="play.html" data-touch>Start</a><span>5 minutes. Phone or laptop. Nothing leaves your device.</span></p>
+</section>
+
+<section class="wrap end">
+<now-you-know>
+  <p>Breeding needs no plan. Keep the best, change it a little, and repeat.</p>
+  <p>Round Jansen’s famous leg to whole holes and it limps. Bred in whole holes from the start, it glides.</p>
+  <p>Tell a friend: a machine learned to carry tea after about 2,000 bad legs.</p>
+</now-you-know>
+</section>
+</main>
+<script src="evolver.js"></script><script src="walker.js"></script><script src="kit.js"></script><script src="machine.js"></script><script src="home.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

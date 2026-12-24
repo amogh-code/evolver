@@ -1,0 +1,49 @@
+{
+  "title": "Evolver",
+  "words": "Bred designs",
+  "line": "Turn a crank to breed a machine that walks, then breed your own designs.",
+  "section": "maths",
+  "wow": 2,
+  "superpower": true,
+  "file": "evolver.js",
+  "play": "play.html",
+  "what": [
+    "One script file that breeds designs until one works. You say what may change and what good means, and it does the rest.",
+    "It is for anyone who builds websites, and for anyone curious how evolution finds answers.",
+    "Its test page shows seven attacks that beat it, next to the eleven it survives."
+  ],
+  "use": [
+    "Turn the crank until the machine walks without spilling the tea.",
+    "In the playground, breed a walker, race a slide you bent yourself, cut planks with less waste, or breed patterns by eye.",
+    "Copy ten lines from Plug it in and use it on your own problem."
+  ],
+  "built": [
+    "Two teams share the work. One swaps parts between good designs and adds small surprises. The other learns the shape of the ground and slides downhill. Whichever is ahead gets more tries.",
+    "A design that breaks fewer rules always beats one that breaks more, so it can start from designs that do not work at all.",
+    "The same seed gives the same run digit for digit, because it does its own logarithms instead of trusting each browser's.",
+    "The walking machine works out every bolt of six legs, then how the body rides on the two feet that carry it."
+  ],
+  "stack": [
+    { "name": "JavaScript", "why": "the engine, in one file with no dependencies" },
+    { "name": "Canvas", "why": "draws the machine, the slide and the planks" },
+    { "name": "SVG", "why": "the headings built from metal strips" }
+  ],
+  "research": [
+    { "text": "Learning which directions pay off makes search far quicker on smooth ground. One of the two teams works this way.", "source": "Hansen, The CMA Evolution Strategy: A Tutorial, 2016", "url": "https://arxiv.org/abs/1604.00772" },
+    { "text": "Keeping the best of every kind often finds better designs than chasing one winner. It became the variety verb.", "source": "Mouret and Clune, Illuminating search spaces by mapping elites, 2015", "url": "https://arxiv.org/abs/1504.04909" },
+    { "text": "The cheapest pressure tank has a proved answer, so the test page can check against it.", "source": "Yang and others, True Global Optimality of the Pressure Vessel Design Problem, 2014", "url": "https://arxiv.org/abs/1403.7793" },
+    { "text": "Evolution uses every loophole it is given. That is why the test page has a shelf that isn't there.", "source": "Lehman and others, The Surprising Creativity of Digital Evolution, 2018", "url": "https://arxiv.org/abs/1803.03453" },
+    { "text": "Theo Jansen's leg and its published lengths are the walking machine, and the yardstick for its ride.", "source": "Wikipedia, Jansen's linkage", "url": "https://en.wikipedia.org/wiki/Jansen%27s_linkage" }
+  ],
+  "limits": [
+    "It can't promise the best answer, unless there are few enough designs to try them all.",
+    "It never solved one of the seven hard landscapes, and on smooth ones another tool is about twice as quick.",
+    "About one walker run in three gets the shaking under 5 mm.",
+    "Not tested on real phones, Safari or Firefox. Nobody has built a leg from its parts list yet."
+  ],
+  "pictures": [
+    { "src": "start/hero.jpg", "say": "The machine after 2,041 legs" },
+    { "src": "start/2.webp", "say": "Your slide against its slide" },
+    { "src": "start/3.webp", "say": "Patterns bred by eye" }
+  ]
+}

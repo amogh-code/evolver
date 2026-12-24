@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plug it in: Evolver</title>
+<meta name="description" content="One script file, no dependencies. Say what may change and what good means, and Evolver breeds designs until one works.">
+<meta name="theme-color" content="#1B3B8B">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header class="plate head">
+  <div class="top"><a class="home" href="./">Evolver</a><nav aria-label="Pages"><a class="tag" href="play.html">Playground</a><a class="tag" href="test.html">Test it</a><a class="tag" href="use.html" aria-current="page">Plug it in</a></nav></div>
+  <div class="intro">
+    <h1 class="kit" data-kit="gold tin gold">Plug it in.</h1>
+    <div class="copy"><pre class="code" id="paste" tabindex="0">&lt;script src="https://amogh-code.github.io/evolver/evolver.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  // A box that holds 1 litre, from the least card
+  const box = { wide: [2, 40], deep: [2, 40], tall: [2, 40] };
+  const card = ({ wide: w, deep: d, tall: t }) =&gt; 2 * (w*d + w*t + d*t);
+  const holds = b =&gt; b.wide * b.deep * b.tall &gt;= 1000;
+
+  Evolver.breed(box, card, { goal: 'least', must: holds })
+    .then(best =&gt; console.log(best.design, best.score));
+&lt;/script&gt;</pre><button class="btn" id="copy" data-touch>Copy</button></div>
+  </div>
+</header>
+<main class="sheet">
+<section class="wrap">
+  <h2>Change it and run it</h2>
+  <div class="picks2" id="examples" role="group" aria-label="Examples"></div>
+  <div class="live">
+    <div><label class="say" for="ed">Your code</label><textarea class="code" id="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+    <div class="res"><button class="btn" id="run" data-touch disabled>Run</button><canvas id="curve" role="img" aria-label="How the best score changed"></canvas><pre id="out" aria-live="polite">Press Run.</pre></div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <h2>Five verbs</h2>
+  <div class="verbs">
+    <div><h3>breed</h3><code>await Evolver.breed(shape, score, options)</code><p>Runs until one is good enough or the tries run out.</p></div>
+    <div><h3>litters</h3><code>for (const l of Evolver.litters(shape, score))</code><p>The same run, one litter at a time, for when you want to watch.</p></div>
+    <div><h3>variety</h3><code>await Evolver.variety(shape, score, { kinds })</code><p>The best of every kind, instead of one winner.</p></div>
+    <div><h3>taste</h3><code>Evolver.taste(shape).pick(0, 4)</code><p>No score. A person picks, and their picks have children.</p></div>
+    <div><h3>shake</h3><code>await Evolver.shake(design, shape, score)</code><p>Nudges a design many times. Does it still work?</p></div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <h2>Don’t use it for</h2>
+  <div class="dont">
+    <p><b>Anything you can work out</b>If there is a formula, use the formula.</p>
+    <p><b>Proof</b>It never knows whether something better exists, unless it could try them all.</p>
+    <p><b>Safety, unchecked</b>It finds holes in your rules. Have a person check anything that could hurt someone.</p>
+    <p><b>Yes or no scores</b>With no hint of getting closer, it is only guessing.</p>
+    <p><b>Hundreds of dials</b>It works best with up to about 50.</p>
+    <p><b>Very slow scores</b>Plan on 1,000 to 50,000 tries.</p>
+  </div>
+</section>
+
+<section class="wrap more" style="padding-top:0">
+  <details><summary>What may change: the shape</summary><div class="scroll"><table>
+    <tr><td><code>[1, 10]</code></td><td>any number from 1 to 10</td></tr>
+    <tr><td><code>Evolver.whole(3, 8)</code></td><td>a whole number. Add a step: <code>whole(0, 100, 5)</code></td></tr>
+    <tr><td><code>Evolver.number(1, 1000, { scale: 'log' })</code></td><td>when 1 to 10 matters as much as 100 to 1,000. Also takes <code>step</code></td></tr>
+    <tr><td><code>['oak', 'pine', 'steel']</code></td><td>one of a list. For a list of two numbers use <code>Evolver.oneOf([1, 5])</code></td></tr>
+    <tr><td><code>Evolver.flag()</code></td><td>true or false</td></tr>
+    <tr><td><code>Evolver.order(['a', 'b', 'c'])</code></td><td>the same things in the best order</td></tr>
+    <tr><td><code>Evolver.some({ x: [0, 9] }, 1, 6)</code></td><td>between 1 and 6 of something</td></tr>
+    <tr><td><code>7</code> or <code>'red'</code></td><td>stays as it is</td></tr>
+  </table></div></details>
+  <details><summary>Options</summary><div class="scroll"><table>
+    <tr><td><code>goal</code></td><td><code>'most'</code> (the start value) or <code>'least'</code></td></tr>
+    <tr><td><code>must</code></td><td>a rule. Return true, or how badly it is broken (0 is fine). A list of rules works too. Saying how badly helps a lot</td></tr>
+    <tr><td><code>enough</code></td><td>stop at this score, or when this function says yes</td></tr>
+    <tr><td><code>tries</code></td><td>the most designs to test. 20,000 unless you say</td></tr>
+    <tr><td><code>seed</code></td><td>same seed, same run. 1 unless you say</td></tr>
+    <tr><td><code>start</code></td><td>a design you already have, or a list of them</td></tr>
+    <tr><td><code>together</code></td><td>for scores that return a promise: how many to wait for at once</td></tr>
+    <tr><td><code>onBetter</code>, <code>onLitter</code></td><td>called with the news while it runs</td></tr>
+    <tr><td><code>signal</code></td><td>an AbortSignal, to stop early and keep the best so far</td></tr>
+  </table></div></details>
+  <details><summary>What comes back</summary><div class="scroll"><table>
+    <tr><td><code>design</code>, <code>score</code></td><td>the best one</td></tr>
+    <tr><td><code>works</code></td><td>true if it reached <code>enough</code></td></tr>
+    <tr><td><code>broken</code></td><td>0 if it keeps every rule. Always look at this</td></tr>
+    <tr><td><code>sure</code></td><td>true only when it tried every possible design</td></tr>
+    <tr><td><code>why</code>, <code>tries</code></td><td>why it stopped, and after how many</td></tr>
+    <tr><td><code>history</code></td><td>every improvement, with which parts came from mum, dad or luck</td></tr>
+  </table></div></details>
+  <details><summary>In Node, and with npm tools</summary><div><p>Copy evolver.js into your project. Both <code>require('./evolver.js')</code> and <code>import Evolver from './evolver.js'</code> work. It loads nothing else and never uses the network.</p></div></details>
+  <details><summary>Whose ideas these are</summary><div><p>None of this is a new invention. These are known methods, made easy to plug in.</p><ul>
+    <li><a href="https://arxiv.org/abs/1604.00772">The CMA Evolution Strategy: A Tutorial</a>, Hansen, 2016. The part that learns the lie of the land.</li>
+    <li><a href="https://arxiv.org/abs/1504.04909">Illuminating search spaces by mapping elites</a>, Mouret and Clune, 2015. The idea behind variety.</li>
+    <li><a href="https://arxiv.org/abs/1403.7793">True Global Optimality of the Pressure Vessel Design Problem</a>, Yang and others, 2014. The proved answer we test against.</li>
+    <li><a href="https://arxiv.org/abs/1803.03453">The Surprising Creativity of Digital Evolution</a>, Lehman and others, 2018. Why the loophole test is here.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Jansen%27s_linkage">Jansen’s linkage</a>, for the leg and its published lengths, and <a href="https://news.mit.edu/2015/theo-jansen-strandbeests-stalk-mit-media-lab-0914">MIT News, 2015</a>, for how he bred them.</li>
+    <li>Differential evolution (Storn and Price, 1997), its self-tuning L-SHADE form (Tanabe and Fukunaga, 2014), rules before scores (Deb, 2000), and slowly cooling search for orders (Kirkpatrick and others, 1983).</li></ul></div></details>
+</section>
+</main>
+<script src="evolver.js"></script><script src="kit.js"></script><script src="use.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

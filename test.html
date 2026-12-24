@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Test it: Evolver</title>
+<meta name="description" content="Eighteen attacks on Evolver, run live in your browser. Eleven it should hold against, seven get through.">
+<meta name="theme-color" content="#1B3B8B">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header class="plate head">
+  <div class="top"><a class="home" href="./">Evolver</a><nav aria-label="Pages"><a class="tag" href="play.html">Playground</a><a class="tag" href="test.html" aria-current="page">Test it</a><a class="tag" href="use.html">Plug it in</a></nav></div>
+  <div class="intro">
+    <h1 class="kit" data-kit="gold gold tin red">Try to break it.</h1>
+    <div class="side"><p id="sum"><span id="n-all"></span> attacks, run live on your device. Some of them work.</p><button class="btn big" id="all" data-touch disabled>Run them all</button><p class="tally" id="tally" aria-live="polite"></p></div>
+  </div>
+</header>
+<main class="sheet">
+<section class="wrap rigs">
+  <div><h2>These should hold</h2><ol id="holds"></ol></div>
+  <div><h2>These get through</h2><ol id="through"></ol></div>
+</section>
+
+<section class="wrap long">
+  <h2>The long test</h2>
+  <p class="big">Seven landscapes built to fool a search, 30 runs each. A bolt means that run found the answer.</p>
+  <div id="hard" class="hard"></div>
+  <p class="big note" id="hardsay"></p>
+</section>
+
+<section class="plate"><div class="wrap jansen">
+  <div><h2>Next to a master</h2><p class="big">Theo Jansen’s published leg, scored by our measure of shaking. Lower is smoother.</p></div>
+  <div class="jbars" id="jbars"></div>
+</div></section>
+
+<section class="wrap more">
+  <details><summary>Five engineering problems with known answers</summary><div><table id="real"></table></div></details>
+  <details><summary>How the walker did, over 100 runs</summary><div><p id="walker"></p></div></details>
+  <details><summary>Planks and round trips</summary><div><p id="orders"></p></div></details>
+  <details><summary>How it was measured, and what was not tested</summary><div><p id="how"></p><p>Not tested: real phones, Safari and Firefox. No real leg has been built from these numbers. The other tools can be tuned to do better than their default settings.</p><p>Everything is in <a href="results.json">results.json</a> and can be run again from <a href="https://github.com/amogh-code/evolver/tree/main/test">the test folder</a>.</p></div></details>
+</section>
+</main>
+<script src="evolver.js"></script><script src="walker.js"></script><script src="benches.js"></script><script src="attacks.js"></script><script src="kit.js"></script><script src="test.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

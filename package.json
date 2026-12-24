@@ -1,0 +1,10 @@
+{
+  "name": "evolver",
+  "version": "1.0.0",
+  "description": "Breeds designs until one works. One file, no dependencies.",
+  "main": "evolver.js",
+  "scripts": { "test": "node test/run.mjs", "long": "node test/long.mjs" },
+  "author": "Amogh Sai Krishnan",
+  "license": "MIT",
+  "private": true
+}

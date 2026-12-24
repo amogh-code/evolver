@@ -1,0 +1,231 @@
+{
+ "date": "2026-12-24",
+ "machine": "one core of a server, Node v22.24.0",
+ "commands": [
+  "node test/run.mjs",
+  "node test/long.mjs hard",
+  "node test/long.mjs real",
+  "node test/long.mjs orders",
+  "node test/long.mjs planks",
+  "node test/long.mjs walker 1 101"
+ ],
+ "hard": {
+  "note": "10 dials, 30 runs each, up to 50,000 tries, solved means within 0.00000001 of the answer. The other tools ran the same 30 landscapes at their default settings, restarted until the tries ran out. Random guessing had 3 runs each.",
+  "tools": {
+   "cma": "pycma 4.6.0, bipop restarts",
+   "de": "SciPy 1.18.1, differential_evolution"
+  },
+  "rows": [
+   {
+    "name": "Smooth bowl, turned and stretched",
+    "evolver": {
+     "solved": 30,
+     "tries": 12523
+    },
+    "cma": {
+     "solved": 30,
+     "tries": 5134
+    },
+    "de": {
+     "solved": 0,
+     "tries": null
+    },
+    "random": {
+     "solved": 0,
+     "tries": null
+    }
+   },
+   {
+    "name": "Curved valley (Rosenbrock), turned",
+    "evolver": {
+     "solved": 30,
+     "tries": 13914
+    },
+    "cma": {
+     "solved": 30,
+     "tries": 5405
+    },
+    "de": {
+     "solved": 0,
+     "tries": null
+    },
+    "random": {
+     "solved": 0,
+     "tries": null
+    }
+   },
+   {
+    "name": "Egg box (Rastrigin)",
+    "evolver": {
+     "solved": 30,
+     "tries": 28707
+    },
+    "cma": {
+     "solved": 1,
+     "tries": 21563
+    },
+    "de": {
+     "solved": 0,
+     "tries": null
+    },
+    "random": {
+     "solved": 0,
+     "tries": null
+    }
+   },
+   {
+    "name": "Egg box, turned",
+    "evolver": {
+     "solved": 0,
+     "tries": null
+    },
+    "cma": {
+     "solved": 1,
+     "tries": 24701
+    },
+    "de": {
+     "solved": 0,
+     "tries": null
+    },
+    "random": {
+     "solved": 0,
+     "tries": null
+    }
+   },
+   {
+    "name": "Needle in a dish (Ackley), turned",
+    "evolver": {
+     "solved": 30,
+     "tries": 6346
+    },
+    "cma": {
+     "solved": 30,
+     "tries": 3131
+    },
+    "de": {
+     "solved": 30,
+     "tries": 33427
+    },
+    "random": {
+     "solved": 0,
+     "tries": null
+    }
+   },
+   {
+    "name": "Ripples (Griewank), turned",
+    "evolver": {
+     "solved": 30,
+     "tries": 12217
+    },
+    "cma": {
+     "solved": 30,
+     "tries": 6608
+    },
+    "de": {
+     "solved": 0,
+     "tries": null
+    },
+    "random": {
+     "solved": 0,
+     "tries": null
+    }
+   },
+   {
+    "name": "Far-off answer (Schwefel)",
+    "evolver": {
+     "solved": 30,
+     "tries": 28599
+    },
+    "cma": {
+     "solved": 8,
+     "tries": 24090
+    },
+    "de": {
+     "solved": 29,
+     "tries": 31147
+    },
+    "random": {
+     "solved": 0,
+     "tries": null
+    }
+   }
+  ]
+ },
+ "real": {
+  "Pressure tank": {
+   "best": 6059.714335,
+   "got": 6059.818309738736,
+   "middle": 6060.208187082256,
+   "worst": 6090.526214471359,
+   "hit": 40,
+   "of": 50,
+   "tries": 14376
+  },
+  "Welded beam": {
+   "best": 1.724852,
+   "got": 1.7249336695243978,
+   "middle": 1.7250121206652773,
+   "worst": 1.725024180234596,
+   "hit": 50,
+   "of": 50,
+   "tries": 5750
+  },
+  "Coil spring": {
+   "best": 0.012665233,
+   "got": 0.012665578123771549,
+   "middle": 0.01266645681859611,
+   "worst": 0.012666683923179139,
+   "hit": 49,
+   "of": 50,
+   "tries": 14251
+  },
+  "Three-bar frame": {
+   "best": 263.895843,
+   "got": 263.89665004662453,
+   "middle": 263.9159289179193,
+   "worst": 263.92194396398924,
+   "hit": 50,
+   "of": 50,
+   "tries": 998
+  },
+  "Gear train": {
+   "best": 2.700857e-12,
+   "got": 2.7008571488865134e-12,
+   "middle": 2.7008571488865134e-12,
+   "worst": 2.307815733312755e-11,
+   "hit": 37,
+   "of": 50,
+   "tries": 15656
+  }
+ },
+ "berlin": {
+  "best": 7542,
+  "hit": 26,
+  "of": 40,
+  "middle": 7542,
+  "worst": 7912,
+  "tries": 56479
+ },
+ "planks": {
+  "lists": 500,
+  "longestFirst": 4916,
+  "bred": 4840,
+  "provedFewest": 449,
+  "longestFirstProved": 373,
+  "fewer": 76,
+  "more": 0
+ },
+ "walker": {
+  "runs": 100,
+  "tries": 30000,
+  "smoothUnder5mm": 33,
+  "middleTriesWhenFound": 12307,
+  "middleShake": 7.17,
+  "worstShake": 12.84,
+  "bestShake": 1.77,
+  "working": 100,
+  "jansenExact": 5.23,
+  "jansenRounded": 30.98,
+  "jansenRoundedWorks": false
+ }
+}

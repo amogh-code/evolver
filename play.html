@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Playground: Evolver</title>
+<meta name="description" content="Breed a walking machine, race a slide, cut planks with less waste, and breed patterns by eye.">
+<meta name="theme-color" content="#1B3B8B">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="play.css">
+</head>
+<body class="plate">
+<div class="top"><a class="home" href="./">Evolver</a><nav aria-label="Pages"><a class="tag" href="play.html" aria-current="page">Playground</a><a class="tag" href="test.html">Test it</a><a class="tag" href="use.html">Plug it in</a></nav></div>
+<h1 class="say">Playground</h1>
+<div class="tabs" role="tablist" aria-label="Four things to breed">
+  <button role="tab" id="t-walk" aria-controls="b-walk" data-tab="walk">Walker</button><button role="tab" id="t-slide" aria-controls="b-slide" data-tab="slide">Slide</button><button role="tab" id="t-planks" aria-controls="b-planks" data-tab="planks">Planks</button><button role="tab" id="t-patterns" aria-controls="b-patterns" data-tab="patterns">Patterns</button>
+</div>
+
+<section class="bench" id="b-walk" role="tabpanel" aria-labelledby="t-walk">
+  <div class="stage"><canvas id="w-stage" role="img" aria-label="The walking machine" data-busy></canvas>
+    <div class="kinds" id="w-kinds" hidden><canvas id="w-map" tabindex="0" role="img" aria-label="The best leg of every kind"></canvas><p id="w-mapsay"></p><button class="btn small tin" id="w-close">Back to the machine</button></div>
+  </div>
+  <div class="panel">
+    <h2>Breed a walker</h2>
+    <div class="ask" role="group" aria-label="What is a good leg?"><span>Good means</span><div class="seg" id="w-goal"><button data-v="smooth" aria-pressed="true">Smooth</button><button data-v="long">Long steps</button><button data-v="high">High steps</button></div></div>
+    <button class="btn big" id="w-go" data-touch disabled>Breed</button>
+    <p class="say2" id="w-say" aria-live="polite">These legs came out of a hat. Press Breed.</p>
+    <dl class="nums"><div><dt>Shakes</dt><dd id="w-shake">–</dd></div><div><dt>One turn goes</dt><dd id="w-step">–</dd></div><div><dt>Lifts its feet</dt><dd id="w-lift">–</dd></div><div><dt>Legs tried</dt><dd id="w-tried">0</dd></div></dl>
+    <div class="litter"><canvas id="w-litter" role="img" aria-label="The newest litter of legs"></canvas><p class="key"><span class="k gold">from mum</span><span class="k tin">from dad</span><span class="k red">new</span></p></div>
+    <div class="row"><button class="btn small tin" id="w-all">Every kind of leg</button><button class="btn small tin" id="w-parts">Parts list</button></div>
+    <div id="w-list" hidden></div>
+  </div>
+</section>
+
+<section class="bench" id="b-slide" role="tabpanel" aria-labelledby="t-slide" hidden>
+  <div class="stage"><canvas id="s-stage" tabindex="0" role="application" aria-label="Your slide. Left and right arrows choose a bolt, up and down move it, Enter races." data-busy></canvas></div>
+  <div class="panel">
+    <h2>Beat it at a slide</h2>
+    <p class="say2">Drag the red bolts. The fastest ball wins.</p>
+    <div class="ask" role="group" aria-label="How many tries Evolver gets"><span>Evolver gets</span><div class="seg" id="s-tries"><button data-v="10" aria-pressed="true">10 tries</button><button data-v="100">100</button><button data-v="5000">5,000</button></div></div>
+    <button class="btn big" id="s-go" data-touch disabled>Race</button>
+    <p class="say2" id="s-say" aria-live="polite">You go first. It bends its own slide when you press Race.</p>
+    <div class="bars" id="s-bars"></div>
+  </div>
+</section>
+
+<section class="bench" id="b-planks" role="tabpanel" aria-labelledby="t-planks" hidden>
+  <div class="stage"><canvas id="p-stage" role="img" aria-label="The cutting plan" data-busy></canvas></div>
+  <div class="panel">
+    <h2>Cut the planks</h2>
+    <p class="say2" id="p-say" aria-live="polite">The pieces you need, from the fewest planks.</p>
+    <button class="btn big" id="p-go" data-touch disabled>Breed a plan</button>
+    <div class="vs" id="p-vs"></div>
+    <div class="need"><div class="rows" id="p-rows"></div>
+      <button class="btn small tin" id="p-add">Add a piece</button>
+      <div class="two"><label>Plank<input id="p-stock" type="number" inputmode="numeric" min="50" max="20000" value="2400"><i>mm</i></label><label>Saw cut<input id="p-saw" type="number" inputmode="numeric" min="0" max="20" value="3"><i>mm</i></label></div>
+    </div>
+    <div class="row"><button class="btn small tin" id="p-copy" disabled>Copy the plan</button><button class="btn small tin" id="p-print" disabled>Print</button></div>
+  </div>
+</section>
+
+<section class="bench" id="b-patterns" role="tabpanel" aria-labelledby="t-patterns" hidden>
+  <div class="stage papers" id="d-papers"></div>
+  <div class="panel">
+    <h2>Breed by eye</h2>
+    <p class="say2" id="d-say" aria-live="polite">Two wheels and two arms drew these. Pick the ones you like.</p>
+    <button class="btn big" id="d-go" data-touch disabled>Breed these</button>
+    <div class="row"><button class="btn small tin" id="d-back" disabled>Go back one</button><button class="btn small tin" id="d-new">New litter</button><button class="btn small tin" id="d-keep" disabled>Save picture</button></div>
+    <p class="round" id="d-round">Litter 1</p>
+  </div>
+</section>
+
+<script src="evolver.js"></script><script src="walker.js"></script><script src="benches.js"></script><script src="kit.js"></script><script src="machine.js"></script><script src="play.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>
